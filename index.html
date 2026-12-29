@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d4aff">
+  <meta name="description" content="Build confidence in English with daily conversations, vocabulary, grammar, and speaking practice.">
+  <title>SpeakWell — English Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SpeakWell home">
+        <span class="brand-mark">S<span>W</span></span>
+        <span class="brand-copy"><strong>SpeakWell</strong><small>ENGLISH PRACTICE</small></span>
+      </a>
+      <div class="nav-label">LEARNING</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-section="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-section="conversations"><span class="nav-icon">☷</span>Conversations</button>
+        <button class="nav-link" data-section="sentences"><span class="nav-icon">❞</span>Daily sentences</button>
+        <button class="nav-link" data-section="topics"><span class="nav-icon">✎</span>Speaking topics</button>
+        <button class="nav-link" data-section="interview"><span class="nav-icon">▣</span>Interview practice</button>
+        <button class="nav-link" data-section="grammar"><span class="nav-icon">Aa</span>Grammar</button>
+        <button class="nav-link" data-section="vocabulary"><span class="nav-icon">⌕</span>Vocabulary</button>
+        <button class="nav-link" data-section="quiz"><span class="nav-icon">◇</span>Quick quiz</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-spark">✦</div>
+          <strong>A little every day</strong>
+          <p>Small steps lead to confident conversations.</p>
+        </div>
+        <div class="profile-mini"><span class="avatar">S</span><span><strong>English learner</strong><small>Keep it up!</small></span><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Learning space</span><b>/</b><strong id="currentPage">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="soundToggle" aria-label="Speech settings" title="Speech settings">◖))</button>
+          <span class="avatar top-avatar">S</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section active" id="dashboard-section">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1>Good to see you, learner <span class="wave">✦</span></h1><p class="subheading">A few minutes of practice today can make a big difference.</p></div>
+            <div class="date-pill"><span>✦</span> <span id="welcomeDate"></span></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><span class="hero-tag">YOUR DAILY PRACTICE</span><h2>Make today a little<br>more <em>confident.</em></h2><p>Practice one lesson at a time. Your English journey starts with a single sentence.</p><button class="button button-light" data-go="sentences">Start practicing <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-book">Aa</div><div class="art-word word-one">hello!</div><div class="art-word word-two">speak</div><div class="art-star">✦</div></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total lessons</span><span class="stat-icon lavender">▤</span></div><strong id="totalLessons">0</strong><small>Across all learning sections</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Lessons completed</span><span class="stat-icon mint">✓</span></div><strong id="completedLessons">0</strong><small>Nice progress — keep going</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Learning progress</span><span class="stat-icon peach">↗</span></div><strong><span id="progressNumber">0</span><small class="percent">%</small></strong><div class="mini-progress"><span id="progressBar"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Quiz best score</span><span class="stat-icon blue">◇</span></div><strong id="bestScore">—</strong><small id="quizAttempts">Take a quiz to track your score</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel tasks-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR PLAN</p><h3>Today's learning tasks</h3></div><span class="small-badge" id="taskCount">0 of 4</span></div>
+              <div class="task-list" id="taskList"></div>
+              <button class="text-button" data-go="topics">Explore all lessons <span>→</span></button>
+            </article>
+            <article class="panel summary-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Practice summary</h3></div><span class="summary-icon">◷</span></div>
+              <div class="summary-content"><div class="summary-chart"><div class="chart-ring" id="chartRing"><div><strong id="summaryPercent">0%</strong><small>complete</small></div></div></div><div class="summary-detail"><strong id="summaryLessons">0 lessons</strong><p>completed so far</p><div class="summary-divider"></div><strong id="summaryQuizzes">No quizzes yet</strong><p>quiz practice</p></div></div>
+              <button class="text-button" data-go="quiz">Practice with a quiz <span>→</span></button>
+            </article>
+          </div>
+          <div class="section-heading compact-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Explore your practice</h3></div></div>
+          <div class="shortcut-grid">
+            <button class="shortcut-card" data-go="conversations"><span class="shortcut-icon lavender">☷</span><span><strong>Conversations</strong><small>Practice everyday dialogues</small></span><b>→</b></button>
+            <button class="shortcut-card" data-go="vocabulary"><span class="shortcut-icon mint">Aa</span><span><strong>Build vocabulary</strong><small>Learn useful new words</small></span><b>→</b></button>
+            <button class="shortcut-card" data-go="interview"><span class="shortcut-icon peach">▣</span><span><strong>Interview skills</strong><small>Get ready to speak confidently</small></span><b>→</b></button>
+          </div>
+        </section>
+
+        <section class="page-section" id="conversations-section">
+          <div class="section-heading"><div><p class="eyebrow">SPEAK IN REAL-LIFE SITUATIONS</p><h1>Daily conversations</h1><p class="subheading">Learn natural English through short conversations with Telugu meanings.</p></div></div>
+          <div id="conversationCategories" class="category-pills"></div>
+          <div id="conversationContent" class="content-grid"></div>
+        </section>
+
+        <section class="page-section" id="sentences-section">
+          <div class="section-heading"><div><p class="eyebrow">SPEAK WITH CONFIDENCE</p><h1>Daily-use sentences</h1><p class="subheading">Useful expressions for everyday life. Listen, learn, and save your favorites.</p></div><div class="section-count" id="sentenceCount"></div></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="sentenceSearch" type="search" placeholder="Search sentences or meanings..." aria-label="Search sentences"></label><select id="sentenceCategory" aria-label="Filter sentence category"><option value="All">All categories</option></select></div>
+          <div class="content-grid" id="sentenceList"></div>
+        </section>
+
+        <section class="page-section" id="topics-section">
+          <div class="section-heading"><div><p class="eyebrow">PRACTICE SPEAKING OUT LOUD</p><h1>Speaking topics</h1><p class="subheading">Read a simple sample, understand its meaning, then make it your own.</p></div></div>
+          <div class="content-grid" id="topicList"></div>
+        </section>
+
+        <section class="page-section" id="interview-section">
+          <div class="section-heading"><div><p class="eyebrow">PREPARE FOR YOUR NEXT OPPORTUNITY</p><h1>Interview practice</h1><p class="subheading">Build clear, honest answers to common interview questions.</p></div></div>
+          <div class="content-grid" id="interviewList"></div>
+        </section>
+
+        <section class="page-section" id="grammar-section">
+          <div class="section-heading"><div><p class="eyebrow">LEARN THE BUILDING BLOCKS</p><h1>Grammar practice</h1><p class="subheading">Simple explanations and examples to help you form clear sentences.</p></div></div>
+          <div class="content-grid" id="grammarList"></div>
+        </section>
+
+        <section class="page-section" id="vocabulary-section">
+          <div class="section-heading"><div><p class="eyebrow">GROW YOUR WORD POWER</p><h1>Vocabulary learning</h1><p class="subheading">Discover useful words and use them in a sentence.</p></div><div class="section-count" id="vocabularyCount"></div></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="vocabularySearch" type="search" placeholder="Search words or meanings..." aria-label="Search vocabulary"></label><select id="vocabularyCategory" aria-label="Filter vocabulary category"><option value="All">All categories</option></select></div>
+          <div class="vocabulary-grid" id="vocabularyList"></div>
+        </section>
+
+        <section class="page-section" id="quiz-section">
+          <div class="section-heading"><div><p class="eyebrow">A QUICK CHECK-IN</p><h1>English quick quiz</h1><p class="subheading">Choose the best answer. You will get feedback as you go.</p></div></div>
+          <div class="quiz-layout"><div class="quiz-main panel" id="quizCard"></div><aside class="panel quiz-aside"><span class="quiz-aside-icon">◇</span><h3>Keep learning</h3><p>Every answer is a chance to learn something new. Review the explanation after each question.</p><div class="quiz-fact"><strong>20</strong><span>questions available</span></div><div class="quiz-fact"><strong id="quizBestAside">—</strong><span>your best score</span></div></aside></div>
+        </section>
+
+        <section class="page-section" id="favorites-section">
+          <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>Favorite sentences</h1><p class="subheading">Sentences you have saved for quick practice.</p></div></div>
+          <div id="favoriteList" class="content-grid"></div>
+        </section>
+
+        <footer class="footer"><span>SpeakWell</span><span>Practice a little. Grow a lot.</span><button class="footer-favorites" data-go="favorites">♡ Saved sentences</button></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
